@@ -3,14 +3,14 @@
 
   const photos = {
     magazine: { src: "./photos/love-story.jpg", alt: "Love Story magazine cover of Samiel and Chloe", cap: "the romance issue ♡" },
-    beach: { src: "./photos/beach.jpg", alt: "Chloe sitting on the beach at dusk", cap: "dusk by the water" },
+    beach: { src: "./photos/beach.jpg", alt: "Chloe sitting on the beach at dusk", cap: "beach night" },
     coldplay: { src: "./photos/coldplay.jpg", alt: "Chloe at the Coldplay concert", cap: "my universe" },
     castle1: { src: "./photos/castle-1.jpg", alt: "Samiel and Chloe in front of the red castle", cap: "universal nights" },
     castle2: { src: "./photos/castle-2.jpg", alt: "Samiel and Chloe smiling together at the castle", cap: "heads together" },
     castle3: { src: "./photos/castle-3.jpg", alt: "Samiel and Chloe leaning close at the castle", cap: "leaning close" },
     castle4: { src: "./photos/castle-4.jpg", alt: "Samiel and Chloe with a peace sign at the castle", cap: "peace, us" },
     burgundy: { src: "./photos/mirror-burgundy.jpg", alt: "Mirror selfie in a burgundy top", cap: "that mirror selfie" },
-    f1: { src: "./photos/mirror-f1.jpg", alt: "Mirror selfie in a black jersey, peace sign", cap: "peace & a playlist" },
+    f1: { src: "./photos/mirror-f1.jpg", alt: "Mirror selfie in a black jersey, peace sign", cap: "f1 fit" },
   };
 
   function polaroid(key, extraClass) {
