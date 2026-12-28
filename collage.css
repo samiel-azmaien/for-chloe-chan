@@ -1,0 +1,351 @@
+/* scrapbook collage + love note, matched to the cream-and-blush letter */
+#scrapbook {
+  display: none;
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: max(28px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(36px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+}
+body.scrap-open #scrapbook { display: block; }
+body.scrap-open #root { display: none !important; }
+
+.scrap-page {
+  width: min(100%, 680px);
+  margin: 0 auto;
+  position: relative;
+}
+
+.scrap-head {
+  text-align: center;
+  margin: 0 0 8px;
+}
+.scrap-head .kicker { margin-bottom: 2px; }
+.scrap-head h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--ink);
+  font-size: clamp(2.3rem, 9vw, 3.3rem);
+  line-height: 0.95;
+  margin: 0;
+}
+.scrap-head p {
+  font-family: var(--hand);
+  color: var(--ink-soft);
+  font-size: 1.35rem;
+  margin: 8px 0 0;
+}
+
+.scrap-board {
+  position: relative;
+  margin-top: 18px;
+  padding: 8px 2px 6px;
+}
+
+.polaroid {
+  appearance: none;
+  border: 0;
+  background: #fffdfb;
+  padding: 10px 10px 12px;
+  margin: 0;
+  cursor: zoom-in;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 14px 28px rgba(92, 61, 70, 0.14), 0 2px 6px rgba(201, 77, 120, 0.08);
+  border-radius: 3px;
+  color: inherit;
+  display: block;
+  width: 100%;
+}
+.polaroid:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  background: #f6e7ea;
+}
+.polaroid .cap {
+  font-family: var(--hand);
+  color: var(--rose-deep);
+  font-size: 1.28rem;
+  line-height: 1.1;
+  margin: 8px 2px 0;
+  display: block;
+}
+
+.washi {
+  position: absolute;
+  height: 22px;
+  width: 78px;
+  background: rgba(248, 187, 208, 0.72);
+  border: 1px solid rgba(232, 106, 146, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.55);
+  z-index: 2;
+  pointer-events: none;
+}
+.washi::before,
+.washi::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  background: repeating-linear-gradient(90deg, transparent 0 3px, rgba(255,255,255,0.45) 3px 4px);
+}
+.washi::before { left: 0; }
+.washi::after { right: 0; }
+.washi.butter { background: rgba(246, 231, 193, 0.78); }
+.washi.mint { background: rgba(232, 214, 196, 0.7); }
+
+.hero-cover {
+  width: min(78%, 340px);
+  margin: 18px auto 8px;
+  transform: rotate(-1.6deg);
+  padding: 12px 12px 16px;
+  background: #fffaf6;
+}
+.hero-cover .washi {
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  margin-left: -48px;
+  transform: rotate(-3deg);
+}
+.hero-cover .cap { font-size: 1.55rem; }
+.hero-doodle {
+  position: absolute;
+  right: -6px;
+  bottom: 28px;
+  font-family: var(--hand);
+  color: var(--rose);
+  font-size: 1.5rem;
+  transform: rotate(8deg);
+  pointer-events: none;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+  align-items: start;
+  margin: 22px 0 8px;
+  padding: 0 2px;
+}
+.pair .polaroid:nth-child(1) { transform: rotate(-3.2deg); margin-top: 10px; }
+.pair .polaroid:nth-child(2) { transform: rotate(2.8deg); }
+.pair .washi { top: -10px; left: 18%; transform: rotate(-8deg); width: 64px; }
+.pair .polaroid:nth-child(2) .washi { left: auto; right: 16%; transform: rotate(7deg); }
+
+.booth-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 28px 0 10px;
+  position: relative;
+}
+.booth {
+  width: min(72%, 280px);
+  background: linear-gradient(180deg, #fff7f4, #fde7ee);
+  border: 1px solid rgba(201, 77, 120, 0.18);
+  border-radius: 8px;
+  padding: 16px 22px 14px;
+  transform: rotate(1.4deg);
+  box-shadow: 0 16px 32px rgba(92, 61, 70, 0.16), 0 3px 8px rgba(201, 77, 120, 0.1);
+  position: relative;
+}
+.booth::before,
+.booth::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  bottom: 42px;
+  width: 10px;
+  background-image: radial-gradient(circle, #f7c9d6 0 3.4px, #e8a0b6 3.6px 4.2px, transparent 4.6px);
+  background-size: 10px 22px;
+  background-repeat: repeat-y;
+  opacity: 0.95;
+}
+.booth::before { left: 6px; }
+.booth::after { right: 6px; }
+.booth .washi {
+  top: -12px;
+  left: 50%;
+  margin-left: -42px;
+  transform: rotate(2deg);
+  background: rgba(246, 231, 193, 0.82);
+  width: 84px;
+}
+.booth-shot {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0 0 8px;
+  background: #fff;
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+  box-shadow: 0 1px 0 rgba(92, 61, 70, 0.06);
+}
+.booth-shot:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.booth-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: center 58%;
+}
+.booth-cap {
+  font-family: var(--hand);
+  color: var(--rose-deep);
+  text-align: center;
+  font-size: 1.35rem;
+  margin: 4px 0 0;
+}
+.booth-label {
+  position: absolute;
+  left: -8px;
+  top: 46%;
+  transform: rotate(-90deg);
+  font-family: var(--hand);
+  color: var(--rose-deep);
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  font-family: var(--hand);
+  color: #e86a92;
+  opacity: 0.8;
+  pointer-events: none;
+  line-height: 1;
+}
+.spark.s1 { top: 8px; left: 4%; font-size: 1.4rem; transform: rotate(-12deg); }
+.spark.s2 { top: 36%; right: 2%; font-size: 1.2rem; }
+.spark.s3 { bottom: 18%; left: 1%; font-size: 1.3rem; transform: rotate(10deg); }
+
+.note-card {
+  position: relative;
+  margin: 34px auto 8px;
+  width: min(100%, 560px);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.72), transparent 26%),
+    repeating-linear-gradient(180deg, transparent 0 31px, rgba(232, 106, 146, 0.08) 31px 32px),
+    #fffdfb;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 34px 22px 26px;
+  text-align: left;
+}
+.note-card .tape {
+  top: -11px;
+}
+.note-card .kicker { text-align: center; margin-bottom: 8px; }
+.note-card p.love {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-size: clamp(1.18rem, 4.4vw, 1.42rem);
+  line-height: 1.62;
+  margin: 0;
+  letter-spacing: 0.005em;
+}
+.note-sign {
+  font-family: var(--hand);
+  color: var(--rose-deep);
+  text-align: right;
+  font-size: 1.55rem;
+  margin: 16px 4px 0;
+}
+
+.scrap-next {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  display: block;
+  margin: 22px auto 6px;
+  background: linear-gradient(180deg, #f08aaa 0%, var(--rose) 100%);
+  color: #fff;
+  border-radius: 999px;
+  min-height: 52px;
+  width: min(100%, 280px);
+  padding: 14px 22px;
+  font-weight: 700;
+  box-shadow: 0 10px 22px rgba(232, 106, 146, 0.32);
+}
+.scrap-next:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+.scrap-hint {
+  text-align: center;
+  font-family: var(--hand);
+  color: var(--ink-soft);
+  font-size: 1.2rem;
+  margin: 8px 0 0;
+}
+
+#photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 16px;
+  background: rgba(92, 61, 70, 0.55);
+  backdrop-filter: blur(6px);
+}
+#photo-lightbox.is-open { display: flex; }
+.lb-card {
+  background: #fffdfb;
+  padding: 12px 12px 14px;
+  border-radius: 4px;
+  width: min(92vw, 420px);
+  max-height: 92dvh;
+  overflow: auto;
+  box-shadow: 0 24px 50px rgba(40, 20, 28, 0.28);
+  position: relative;
+}
+.lb-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 74dvh;
+  object-fit: contain;
+  background: #fff;
+}
+.lb-card .cap {
+  display: block;
+  text-align: center;
+  font-family: var(--hand);
+  color: var(--rose-deep);
+  font-size: 1.5rem;
+  margin-top: 8px;
+}
+.lb-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 249, 245, 0.92);
+  color: var(--rose-deep);
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(92, 61, 70, 0.12);
+}
+
+@media (min-width: 720px) {
+  .hero-cover { width: min(62%, 360px); }
+  .pair { gap: 22px 28px; padding: 0 28px; }
+  .booth { width: 300px; }
+  .note-card { padding: 40px 36px 30px; }
+  .polaroid .cap { font-size: 1.4rem; }
+}
+
+@media (max-width: 360px) {
+  .pair { gap: 12px 8px; }
+  .booth { width: min(78%, 250px); }
+  .hero-cover { width: min(84%, 320px); }
+}
