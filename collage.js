@@ -1,5 +1,5 @@
 (() => {
-  const NOTE = "chloe chan you walked into my life out of nowhere and somehow became my favorite part of every single day. i used to think i had everything figured out on my own, and then you showed up and made me realize how much better life actually is when i get to share it with you. most people would probably think we are crazy for trying to make things work this quickly, but we both saw the spark early and it just felt right from the start. the way you laugh, the way you make even the most random moments feel special, you genuinely changed the way i look at everything. i know we have been doing this unofficially, but i want today to be our official anniversary. chloe chan will you be my girlfriend?";
+  const NOTE = "chloe chan you walked into my life out of nowhere and somehow became my favorite part of every single day. i used to think i had everything figured out on my own, and then you showed up and made me realize how much better life actually is when i get to share it with you. most people would probably think we are crazy for trying to make things work this quickly, but we both saw the spark early and it just felt right from the start. you genuinely changed the way i look at everything. i know we have been doing this unofficially, but i want today to be our official anniversary. chloe chan will you be my girlfriend?";
 
   const photos = {
     magazine: { src: "./photos/love-story.jpg", alt: "Love Story magazine cover of Samiel and Chloe", cap: "the romance issue ♡" },
@@ -157,4 +157,67 @@
   const obs = new MutationObserver(sync);
   obs.observe(document.getElementById("root"), { childList: true, subtree: true });
   sync();
+
+  let noPresses = 0;
+  let lastNoAt = 0;
+  function applyYesGrowth() {
+    const yes = document.querySelector(".yes-btn");
+    if (!yes || noPresses === 0) return;
+    yes.style.transition = "all 240ms cubic-bezier(0.22, 1, 0.36, 1)";
+    if (noPresses === 1) {
+      yes.style.fontSize = "1.5rem";
+      yes.style.padding = "18px 44px";
+      yes.style.minWidth = "200px";
+    } else if (noPresses === 2) {
+      yes.style.fontSize = "2rem";
+      yes.style.padding = "26px 60px";
+      yes.style.minWidth = "260px";
+    } else if (noPresses === 3) {
+      yes.style.fontSize = "2.6rem";
+      yes.style.padding = "36px 72px";
+      yes.style.minWidth = "80vw";
+      yes.style.minHeight = "24vh";
+    } else if (noPresses === 4) {
+      yes.style.fontSize = "3.2rem";
+      yes.style.padding = "44px 80px";
+      yes.style.minWidth = "90vw";
+      yes.style.minHeight = "48vh";
+      yes.style.position = "relative";
+      yes.style.zIndex = "9998";
+    } else {
+      yes.style.position = "fixed";
+      yes.style.inset = "10px";
+      yes.style.width = "calc(100vw - 20px)";
+      yes.style.height = "calc(100dvh - 20px)";
+      yes.style.minWidth = "unset";
+      yes.style.minHeight = "unset";
+      yes.style.margin = "0";
+      yes.style.borderRadius = "26px";
+      yes.style.fontSize = "clamp(3.2rem, 14vw, 6rem)";
+      yes.style.display = "flex";
+      yes.style.alignItems = "center";
+      yes.style.justifyContent = "center";
+      yes.style.zIndex = "99999";
+      yes.style.transform = "none";
+      const no = document.querySelector(".no-btn");
+      if (no) no.style.zIndex = "1";
+    }
+  }
+  function onNoAttempt(e) {
+    if (!e.target.closest(".no-btn")) return;
+    const now = Date.now();
+    if (now - lastNoAt < 180) return;
+    lastNoAt = now;
+    noPresses += 1;
+    requestAnimationFrame(applyYesGrowth);
+    setTimeout(applyYesGrowth, 40);
+  }
+  document.addEventListener("pointerdown", onNoAttempt, true);
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".yes-btn") || e.target.closest(".envelope-btn")) {
+      noPresses = 0;
+    } else {
+      onNoAttempt(e);
+    }
+  }, true);
 })();
